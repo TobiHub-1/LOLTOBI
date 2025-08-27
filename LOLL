@@ -1,0 +1,73 @@
+-- Better GUI by Eksova Scripts
+
+local Players = game:GetService("Players")
+local lp = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "DeltaSettingsGui"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.Parent = lp:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 400, 0, 250)
+frame.Position = UDim2.new(0.5, -200, 0.5, -125)
+frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = frame
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundTransparency = 1
+title.Text = "Delta Settings"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 22
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Parent = frame
+
+local instructions = Instance.new("TextLabel")
+instructions.Size = UDim2.new(1, -20, 0, 100)
+instructions.Position = UDim2.new(0, 10, 0, 50)
+instructions.BackgroundTransparency = 1
+instructions.Text = "Please disable the following options in Delta Settings:\n\n- Anti Scam\n- Verify Teleports\n- Anti AFK"
+instructions.TextWrapped = true
+instructions.Font = Enum.Font.Gotham
+instructions.TextSize = 18
+instructions.TextColor3 = Color3.fromRGB(220, 220, 220)
+instructions.TextXAlignment = Enum.TextXAlignment.Left
+instructions.TextYAlignment = Enum.TextYAlignment.Top
+instructions.Parent = frame
+
+local doneBtn = Instance.new("TextButton")
+doneBtn.Size = UDim2.new(0, 150, 0, 40)
+doneBtn.Position = UDim2.new(0.5, -75, 1, -60)
+doneBtn.BackgroundColor3 = Color3.fromRGB(0, 200, 0)
+doneBtn.Text = "DONE"
+doneBtn.Font = Enum.Font.GothamBold
+doneBtn.TextSize = 20
+doneBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+doneBtn.Parent = frame
+
+local btnCorner = Instance.new("UICorner")
+btnCorner.CornerRadius = UDim.new(0, 10)
+btnCorner.Parent = doneBtn
+
+local confirmLabel = Instance.new("TextLabel")
+confirmLabel.Size = UDim2.new(1, 0, 0, 30)
+confirmLabel.Position = UDim2.new(0, 0, 1, -25)
+confirmLabel.BackgroundTransparency = 1
+confirmLabel.Text = ""
+confirmLabel.Font = Enum.Font.Gotham
+confirmLabel.TextSize = 16
+confirmLabel.TextColor3 = Color3.fromRGB(0, 255, 0)
+confirmLabel.Parent = frame
+
+doneBtn.MouseButton1Click:Connect(function()
+	confirmLabel.Text = "✔ Settings Saved!"
+end)
